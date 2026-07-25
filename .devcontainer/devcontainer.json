@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "SwallowKit Coupon Hands-on",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "none",
+      "installDockerBuildx": false,
+      "azureDnsAutoDetection": true
+    },
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "version": "latest",
+      "installBicep": true,
+      "bicepVersion": "latest"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "himanago.swallowkit-vscode",
+        "ms-azuretools.vscode-azurefunctions"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "forwardPorts": [3000, 7071, 8081, 1234],
+  "portsAttributes": {
+    "3000": {
+      "label": "Next.js",
+      "onAutoForward": "notify"
+    },
+    "7071": {
+      "label": "Azure Functions",
+      "onAutoForward": "silent"
+    },
+    "8080": {
+      "label": "Cosmos DB Emulator health probe",
+      "onAutoForward": "ignore"
+    },
+    "8081": {
+      "label": "Cosmos DB Emulator gateway",
+      "onAutoForward": "silent"
+    },
+    "1234": {
+      "label": "Cosmos DB Data Explorer",
+      "onAutoForward": "notify"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "postCreateCommand": "bash .devcontainer/scripts/post-create.sh",
+  "postStartCommand": "COSMOS_EMULATOR_OPTIONAL=1 bash .devcontainer/scripts/start-cosmos-emulator.sh",
+  "waitFor": "postCreateCommand",
+  "remoteUser": "node"
+}
